@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Portfolio website for S Taher Basha - Aspiring Data Analyst" />
+    <title>S Taher Basha • Portfolio</title>
+    <style>
+      :root {
+        --accent: #7c3aed;
+        --nav-bg: #222;
+        --nav-text: #fff;
+        --nav-hover: #7c3aed;
+      }
+
+      body {
+        margin: 0;
+        line-height: 1.6;
+        font-family: 'Press Start 2P', cursive, monospace;
+        transition: background 0.3s, color 0.3s;
+        display: flex;
+      }
+
+      /* Default light theme */
+      body {
+        background: #f6f7fb;
+        color: #1f2937;
+      }
+
+      /* Dark theme using media query */
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0b0c10;
+          color: #e6e6e6;
+        }
+        nav.vertical-nav {
+          background: #111218;
+        }
+      }
+
+      /* Vertical Navbar */
+      nav.vertical-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 220px;
+        background: var(--nav-bg);
+        display: flex;
+        flex-direction: column;
+        padding: 1rem;
+        border-right: 4px solid var(--accent);
+        z-index: 1000;
+      }
+
+      nav.vertical-nav a {
+        color: var(--nav-text);
+        text-decoration: none;
+        padding: 0.75rem 0;
+        display: block;
+        transition: color 0.3s, background 0.3s;
+      }
+
+      nav.vertical-nav a:hover,
+      nav.vertical-nav a:focus {
+        color: var(--accent);
+        background: rgba(124, 58, 237, 0.1);
+      }
+
+      nav.vertical-nav .brand {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        color: var(--accent);
+        text-align: center;
+      }
+
+      /* Main content adjusted for sidebar */
+      main {
+        margin-left: 240px;
+        display: grid;
+        gap: 4rem;
+        padding: 2rem;
+        flex: 1;
+      }
+
+      /* Hero section with pixel art style */
+      #hero {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 6rem 1rem;
+        background: url('your-background-image.png') center/cover no-repeat;
+        image-rendering: pixelated;
+      }
+
+      #hero h1 {
+        font-size: 2rem;
+        margin: 0 0 1rem;
+        text-shadow: 2px 2px var(--accent);
+      }
+
+      #hero p {
+        font-size: 1rem;
+        max-width: 600px;
+      }
+
+      section { scroll-margin-top: 6rem; }
+
+      footer {
+        padding: 2rem;
+        text-align: center;
+        border-top: 4px solid var(--accent);
+      }
+
+      /* About Section */
+      #about {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      #about img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 4px solid var(--accent);
+        margin-bottom: 1rem;
+        image-rendering: pixelated;
+      }
+
+      #about p.bio {
+        max-width: 600px;
+        font-size: 0.9rem;
+      }
+
+      /* Skills Section */
+      #skills {
+        text-align: center;
+      }
+
+      #skills .skill {
+        margin: 1rem 0;
+        text-align: left;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      #skills .skill-title {
+        margin-bottom: 0.5rem;
+      }
+
+      /* Pixel-art style progress bars */
+      .progress-bar {
+        background: #ccc;
+        border: 3px solid #000;
+        height: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        background: var(--accent);
+        height: 100%;
+        width: 0;
+        animation: fillBar 2s forwards;
+        image-rendering: pixelated;
+      }
+
+      @keyframes fillBar {
+        from { width: 0; }
+        to { width: var(--fill-level); }
+      }
+
+      .skill:hover .progress-fill {
+        filter: brightness(1.2);
+      }
+
+      /* Timeline Section */
+      #timeline {
+        max-width: 800px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .timeline-event {
+        background: #fff;
+        border: 2px solid var(--accent);
+        border-radius: 12px;
+        padding: 1rem;
+        margin: 1.5rem 0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .timeline-event:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      }
+
+      .timeline-event h3 {
+        margin: 0 0 0.5rem;
+        color: var(--accent);
+      }
+
+      .timeline-event p {
+        margin: 0;
+      }
+
+      /* Responsive Navbar */
+      @media (max-width: 768px) {
+        nav.vertical-nav {
+          width: 180px;
+        }
+        main {
+          margin-left: 200px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        nav.vertical-nav {
+          position: relative;
+          width: 100%;
+          height: auto;
+          flex-direction: row;
+          justify-content: space-around;
+          border-right: none;
+          border-bottom: 4px solid var(--accent);
+        }
+        main {
+          margin-left: 0;
+        }
+        #about {
+          padding: 1rem;
+        }
+      }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="vertical-nav" aria-label="Main Navigation">
+      <div class="brand">S Taher Basha</div>
+      <a href="#hero">Home</a>
+      <a href="#about">About Me</a>
+      <a href="#skills">Skills</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#projects">Projects</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#chat">Chat</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <main id="main">
+      <section id="hero">
+        <h1>Welcome to My Portfolio</h1>
+        <p>Hi, I'm <strong>S Taher Basha</strong>, an aspiring Data Analyst passionate about transforming data into insights.</p>
+      </section>
+
+      <section id="about" class="container">
+        <h2>About Me</h2>
+        <img src="pixel-avatar.png" alt="Pixel art avatar of S Taher Basha">
+        <p class="bio">I'm <strong>S Taher Basha</strong>, a B.Tech graduate in Electronics & Communication Engineering with hands-on experience in Power BI, Excel, SQL, and Python. I enjoy transforming raw data into meaningful insights and building interactive dashboards that drive decision-making. Beyond data, I'm interested in exploring new technologies, solving puzzles, and mentoring peers in analytics. My career highlight includes leading a 4-member project team to improve student GPA outcomes through data-driven strategies.</p>
+      </section>
+
+      <section id="skills" class="container">
+        <h2>Skills</h2>
+        <!-- Example skill: Power BI -->
+        <div class="skill">
+          <div class="skill-title">Power BI</div>
+          <div class="progress-bar" style="--fill-level: 90%;">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Example skill: SQL -->
+        <div class="skill">
+          <div class="skill-title">SQL</div>
+          <div class="progress-bar" style="--fill-level: 85%;">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Example skill: Tableau -->
+        <div class="skill">
+          <div class="skill-title">Tableau</div>
+          <div class="progress-bar" style="--fill-level: 80%;">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Example skill: Python -->
+        <div class="skill">
+          <div class="skill-title">Python</div>
+          <div class="progress-bar" style="--fill-level: 75%;">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Example skill: Data Cleaning -->
+        <div class="skill">
+          <div class="skill-title">Data Cleaning</div>
+          <div class="progress-bar" style="--fill-level: 80%;">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Example skill: Data Visualization -->
+        <div class="skill">
+          <div class="skill-title">Data Visualization</div>
+          <div class="progress-bar" style="--fill-level: 85%;">
+            <div class="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="timeline" class="container">
+        <h2>Timeline</h2>
+        <div class="timeline-event">
+          <h3>Bachelor of Technology in Electronics & Communication Engineering</h3>
+          <p>St. John’s College Of Engineering & Technology, Adoni | 2022 – 2026</p>
+        </div>
+        <div class="timeline-event">
+          <h3>Intermediate</h3>
+          <p>Dr. Jyothimayi Junior College, Adoni | 2020 – 2022</p>
+        </div>
+        <div class="timeline-event">
+          <h3>SSC</h3>
+          <p>Times English Medium High School, Adoni | 2019 – 2020</p>
+        </div>
+        <div class="timeline-event">
+          <h3>Student Performance Analysis Project</h3>
+          <p>Final Year Project | 2025 – 2026</p>
+        </div>
+      </section>
+
+      <section id="projects" class="container">
+        <h2>Projects</h2>
+        <article>
+          <h3>Student Performance Analysis</h3>
+          <p><strong>Final Year Project | 2025 – 2026</strong></p>
+          <ul>
+            <li>Built dashboards in Power BI to track academic performance by department, semester, and subject.</li>
+            <li>Identified at-risk students for targeted faculty interventions.</li>
+            <li>Improved average student GPA by 15% through data-driven strategies.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="testimonials" class="container">
+        <h2>Testimonials</h2>
+        <p><!-- Add testimonials here --></p>
+      </section>
+
+      <section id="chat" class="container">
+        <h2>Chat</h2>
+        <p><!-- Embed chat widget or contact option here --></p>
+      </section>
+
+      <section id="contact" class="container">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:taher949237@gmail.com">taher949237@gmail.com</a></p>
+        <p>Phone: 9492370672</p>
+        <p>LinkedIn: <a href="#">LinkedIn Profile</a></p>
+      </section>
+    </main>
+
+    <footer role="contentinfo">
+      <small>&copy; <span id="year"></span> S Taher Basha. All rights reserved.</small>
+    </footer>
+
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
